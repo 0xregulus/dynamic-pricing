@@ -91,12 +91,11 @@ Add `--competitor-provider coinmarketcap` with `--market-condition competitor` t
 
 ### CLI: offline with the bundled CSV
 
-The sample config uses `provider: coinmarketcap`, which needs an API key even when you pass `--data`. To run fully offline, make a copy of the config with `provider: csv`:
+The sample config uses `provider: coinmarketcap`, which needs an API key even when you pass `--data`. To run fully offline, use `examples/configs/example_config_csv.yaml`, which is the same config with `provider: csv`:
 
 ```bash
-sed 's/provider: coinmarketcap/provider: csv/' examples/configs/example_config.yaml > /tmp/csv_config.yaml
 uv run python -m dynamic_pricing.cli \
-  --config /tmp/csv_config.yaml \
+  --config examples/configs/example_config_csv.yaml \
   --data examples/data/sample_market_data.csv \
   --market-condition bull \
   --verbose
@@ -107,7 +106,7 @@ The CLI prints the recommended price and markup for each product. `--verbose` al
 ### Streamlit dashboard (live data)
 
 ```bash
-uv pip install streamlit   # not yet declared as a project dependency (see Limitations)
+make install-ui            # uv pip install '.[ui]' (adds Streamlit)
 make dashboard             # uv run streamlit run streamlit_app.py
 ```
 
@@ -164,8 +163,6 @@ See [`examples/configs/example_config.yaml`](examples/configs/example_config.yam
 ## Limitations and next steps
 
 - **Prototype, not production.** The strategy weights are fixed constants in code and have not been backtested against real sales or market outcomes.
-- **Streamlit is not a declared dependency.** `make install-ui` installs `.[ui]`, but `pyproject.toml` defines no `ui` extra, so Streamlit has to be installed by hand.
-- **Offline mode needs `provider: csv`.** Passing `--data` alone with the sample config still requires an API key.
 - **Stub competitor prices** are fixed BTC-level values and are only meaningful for the BTC example.
 - The competitor strategy quietly falls back to no adjustment when a quote can't be fetched.
-- Possible next steps: declare the `ui` extra, ship a CSV example config, add CI to run the tests, and backtest the strategies on historical data.
+- Possible next steps: add CI to run the tests and backtest the strategies on historical data.
